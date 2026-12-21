@@ -1,0 +1,48 @@
+// GE Offer API: a RuneLite plugin, laid out like runelite/example-plugin for the Plugin Hub (build=standard: the hub
+// replaces this file with its own when it builds the plugin, so nothing here may be needed by the plugin itself).
+//   gradlew build   compile + tests
+//   gradlew run     start a RuneLite developer client with the plugin loaded
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        url = 'https://repo.runelite.net'
+        content { includeGroupByRegex("net\\.runelite.*") }
+    }
+    mavenCentral()
+}
+
+def runeLiteVersion = 'latest.release'
+
+dependencies {
+    compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+    testImplementation group: 'net.runelite', name: 'jshell', version: runeLiteVersion
+}
+
+// Optional machine-specific settings (not committed), e.g. a build directory outside a synced folder.
+if (file('local.gradle').exists()) {
+    apply from: 'local.gradle'
+}
+
+group = 'com.geofferapi'
+version = '1.0.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.geofferapi.GeOfferApiLauncher'
+    jvmArgs '-ea'
+    args '--developer-mode'
+}
