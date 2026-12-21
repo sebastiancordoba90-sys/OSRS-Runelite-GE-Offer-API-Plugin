@@ -10,8 +10,8 @@ network. The file stays on your computer.
 
 | OS      | Path |
 |---------|------|
-| Windows | `%USERPROFILE%\.runelite\plugin-data\geofferapi\offers.json` |
-| macOS / Linux | `~/.runelite/plugin-data/geofferapi/offers.json` |
+| Windows | `%USERPROFILE%\.runelite\plugin-data\osrs-runelite-ge-offer-api\offers.json` |
+| macOS / Linux | `~/.runelite/plugin-data/osrs-runelite-ge-offer-api/offers.json` |
 
 The file is replaced in one step (written to a temporary file, then moved), so a reader never sees half a file. It is
 rewritten when an offer changes, when your coin count changes, and every 30 seconds as a heartbeat.

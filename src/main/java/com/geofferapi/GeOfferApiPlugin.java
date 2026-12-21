@@ -40,7 +40,8 @@ import net.runelite.client.util.Filepath;
 
 /**
  * Publishes your 8 Grand Exchange offers, a journal of recent offer changes and your coin totals as a JSON file in this
- * plugin's data folder (~/.runelite/plugin-data/geofferapi/offers.json), for other programs on your computer to read.
+ * plugin's data folder (~/.runelite/plugin-data/osrs-runelite-ge-offer-api/offers.json), for other programs on your
+ * computer to read.
  * The format is documented in the README. It only listens to events: it never clicks, types, opens or confirms
  * anything, and sends nothing over the network.
  */
@@ -49,7 +50,7 @@ import net.runelite.client.util.Filepath;
 	name = "OSRS Runelite GE Offer API Plugin",
 	description = "Publishes your GE offers and coin totals as a local JSON file that other programs can read",
 	tags = {"grand exchange", "ge", "offers", "api", "json", "export"},
-	internalName = "geofferapi"
+	internalName = "osrs-runelite-ge-offer-api"
 )
 public class GeOfferApiPlugin extends Plugin
 {
